@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <footer className="bg-gray-900 p-4 text-center text-gray-300">
-      <p>© 2026 - Biblioteca UI com React + Tailwind CSS.</p>
+      <p>© 2026 - Pokédex UI: biblioteca de componentes com React + Tailwind CSS. Imagens da PokeAPI.</p>
     </footer>
   );
 }

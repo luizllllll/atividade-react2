@@ -8,57 +8,65 @@ import Badge from './components/Badge/Badge';
 import Input from './components/Input/Input';
 import Alert from './components/Alert/Alert';
 
+const URL_IMAGEM = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork';
+
 function App() {
-  const [email, setEmail] = useState('');
+  const [treinador, setTreinador] = useState('');
   const [enviado, setEnviado] = useState(false);
 
-  const emailValido = email.includes('@') && email.includes('.');
-  const erroEmail = enviado && !emailValido ? 'Digite um e-mail válido.' : '';
+  const nomeValido = treinador.trim().length >= 3;
+  const erroNome = enviado && !nomeValido ? 'O nome do treinador precisa ter pelo menos 3 letras.' : '';
 
-  const cards = [
-    { id: 1, titulo: 'JSX', descricao: 'Sintaxe que permite escrever HTML dentro do JavaScript.', badge: 'Básico', cor: 'green' },
-    { id: 2, titulo: 'Props', descricao: 'Dados passados de um componente pai para um filho.', badge: 'Essencial', cor: 'blue' },
-    { id: 3, titulo: 'Tailwind', descricao: 'Classes utilitárias para estilizar direto no JSX.', badge: 'Novo', cor: 'yellow' },
+  // Os mesmos Pokémon da atividade anterior, agora com Badges de tipo
+  const iniciais = [
+    { id: 1, titulo: 'Bulbasaur', descricao: 'Carrega uma semente nas costas que cresce junto com ele.', tipo: 'Planta', cor: 'green' },
+    { id: 4, titulo: 'Charmander', descricao: 'A chama na ponta da cauda mostra a força e o humor dele.', tipo: 'Fogo', cor: 'red' },
+    { id: 7, titulo: 'Squirtle', descricao: 'Se protege dentro do casco e ataca com jatos de água.', tipo: 'Água', cor: 'blue' },
   ];
 
-  const tecnologias = ['React', 'Vite', 'Tailwind CSS', 'clsx'];
+  const minhaEquipe = ['Pikachu', 'Charizard', 'Gengar', 'Lapras', 'Snorlax', 'Dragonite'];
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-100">
-      <Header titulo="Biblioteca UI com Tailwind" />
+      <Header titulo="Pokédex UI - Biblioteca de Componentes" />
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-4 py-8">
         <section>
           <h2 className="mb-4 text-2xl font-bold text-gray-800">Button</h2>
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="primary">Primary</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="success">Success</Button>
-            <Button variant="danger">Danger</Button>
-            <Button variant="outline">Outline</Button>
+            <Button variant="primary">Ver Pokédex</Button>
+            <Button variant="secondary">Cancelar</Button>
+            <Button variant="success">Capturar</Button>
+            <Button variant="danger">Soltar Pokémon</Button>
+            <Button variant="outline">Detalhes</Button>
             <Button variant="primary" size="sm">Pequeno</Button>
             <Button variant="primary" size="lg">Grande</Button>
-            <Button variant="primary" disabled>Desabilitado</Button>
+            <Button variant="primary" disabled>Sem Pokébolas</Button>
           </div>
         </section>
 
         <section>
-          <h2 className="mb-4 text-2xl font-bold text-gray-800">Badge</h2>
+          <h2 className="mb-4 text-2xl font-bold text-gray-800">Badge (tipos)</h2>
           <div className="flex flex-wrap gap-2">
-            <Badge color="blue">Azul</Badge>
-            <Badge color="green">Verde</Badge>
-            <Badge color="red">Vermelho</Badge>
-            <Badge color="yellow">Amarelo</Badge>
-            <Badge color="gray">Cinza</Badge>
+            <Badge color="blue">Água</Badge>
+            <Badge color="green">Planta</Badge>
+            <Badge color="red">Fogo</Badge>
+            <Badge color="yellow">Elétrico</Badge>
+            <Badge color="gray">Normal</Badge>
           </div>
         </section>
 
         <section>
-          <h2 className="mb-4 text-2xl font-bold text-gray-800">Card</h2>
+          <h2 className="mb-4 text-2xl font-bold text-gray-800">Card (refatorado da atividade 1)</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {cards.map((card) => (
-              <Card key={card.id} titulo={card.titulo} descricao={card.descricao}>
-                <Badge color={card.cor}>{card.badge}</Badge>
+            {iniciais.map((pokemon) => (
+              <Card
+                key={pokemon.id}
+                titulo={pokemon.titulo}
+                descricao={pokemon.descricao}
+                imagem={`${URL_IMAGEM}/${pokemon.id}.png`}
+              >
+                <Badge color={pokemon.cor}>{pokemon.tipo}</Badge>
               </Card>
             ))}
           </div>
@@ -68,33 +76,32 @@ function App() {
           <h2 className="mb-4 text-2xl font-bold text-gray-800">Input</h2>
           <div className="flex max-w-md flex-col gap-4">
             <Input
-              label="E-mail"
-              type="email"
-              placeholder="seuemail@exemplo.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              error={erroEmail}
+              label="Nome do treinador"
+              placeholder="Ex.: Ash"
+              value={treinador}
+              onChange={(e) => setTreinador(e.target.value)}
+              error={erroNome}
             />
             <Button variant="primary" onClick={() => setEnviado(true)}>
-              Enviar
+              Começar jornada
             </Button>
-            {enviado && emailValido && <Alert variant="success">E-mail enviado com sucesso.</Alert>}
-            {enviado && !emailValido && <Alert variant="error">Corrija o e-mail antes de enviar.</Alert>}
+            {enviado && nomeValido && <Alert variant="success">Bem-vindo(a), {treinador.trim()}! Sua jornada começou.</Alert>}
+            {enviado && !nomeValido && <Alert variant="error">Corrija o nome antes de continuar.</Alert>}
           </div>
         </section>
 
         <section>
           <h2 className="mb-4 text-2xl font-bold text-gray-800">Alert</h2>
           <div className="flex flex-col gap-3">
-            <Alert variant="success">Operação realizada com sucesso.</Alert>
-            <Alert variant="error">Não foi possível salvar os dados.</Alert>
-            <Alert variant="warning">Sua sessão vai expirar em 5 minutos.</Alert>
+            <Alert variant="success">Pikachu foi capturado!</Alert>
+            <Alert variant="error">O Pokémon fugiu da Pokébola.</Alert>
+            <Alert variant="warning">Você só tem 2 Pokébolas restantes.</Alert>
           </div>
         </section>
 
         <section>
-          <h2 className="mb-4 text-2xl font-bold text-gray-800">Tecnologias usadas</h2>
-          <Lista itens={tecnologias} />
+          <h2 className="mb-4 text-2xl font-bold text-gray-800">Minha equipe</h2>
+          <Lista itens={minhaEquipe} />
         </section>
       </main>
 

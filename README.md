@@ -1,6 +1,6 @@
-# Atividade React 2 - Biblioteca UI com Tailwind CSS
+# Atividade React 2 - Pokédex UI: Biblioteca de Componentes com Tailwind CSS
 
-Biblioteca de componentes reutilizáveis (**Button**, **Badge**, **Input**, **Card** e **Alert**) feita com React + Vite e estilizada totalmente com **Tailwind CSS**. As variações visuais são controladas por props.
+Biblioteca de componentes reutilizáveis (**Button**, **Badge**, **Input**, **Card** e **Alert**) feita com React + Vite e estilizada totalmente com **Tailwind CSS**. As variações visuais são controladas por props. Continua o tema Pokémon da atividade 1: o Card dos Pokémon iniciais foi refatorado para Tailwind, os Badges viram os tipos (Fogo, Água, Planta...) e os Alerts mostram mensagens de captura.
 
 ## Como rodar
 
@@ -30,7 +30,7 @@ src/
 ## Partes do exercício
 
 - **Parte 1:** Tailwind CSS v3 instalado com PostCSS e Autoprefixer (`npm install -D tailwindcss@3 postcss autoprefixer` e `npx tailwindcss init -p`). No `tailwind.config.js`, a opção `content` aponta para `./index.html` e `./src/**/*.{js,jsx,ts,tsx}`. O `index.css` tem as diretivas do Tailwind e é importado no `main.jsx`.
-- **Parte 2:** componentes `Button`, `Badge` e `Input` estilizados com Tailwind e com variações por props, por exemplo `<Button variant="primary">` e `<Button variant="danger">`. O `Card` da semana anterior foi refatorado: saiu o CSS tradicional e entraram as classes do Tailwind.
+- **Parte 2:** componentes `Button`, `Badge` e `Input` estilizados com Tailwind e com variações por props, por exemplo `<Button variant="primary">` e `<Button variant="danger">`. O `Card` da semana anterior (o card dos Pokémon iniciais da atividade 1) foi refatorado: saiu o CSS tradicional e entraram as classes do Tailwind.
 - **Parte 3:** componente `Alert` com as variantes `success`, `error` e `warning`. A cor de fundo e a cor do texto mudam de acordo com a prop `variant`.
 - **Parte 4:** reflexão abaixo.
 
